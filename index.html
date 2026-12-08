@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cumple de Flor - Mis 30 + 1</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --rose-dusty: #c89684;
+            --rose-soft: #f4e3df;
+            --champagne: #e6ccb2;
+            --champagne-gold: #c5a880;
+            --dark-text: #4a403b;
+            --white: #ffffff;
+            --bg-gradient: linear-gradient(135deg, #fdfbf7 0%, #f4e3df 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Pantalla de Bienvenida con Overlay */
+        #welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(74, 64, 59, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+        }
+
+        .welcome-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 1px solid var(--champagne);
+        }
+
+        .welcome-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-text);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        .btn-open {
+            background: var(--champagne-gold);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(197, 168, 128, 0.4);
+        }
+
+        .btn-open:hover {
+            background: #b0916a;
+            transform: scale(1.03);
+        }
+
+        /* Contenedor Principal */
+        .invitation-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            box-shadow: 0 0 30px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        /* Encabezado */
+        header {
+            text-align: center;
+            padding: 50px 20px 30px;
+            background: linear-gradient(to bottom, #fff6f4, #ffffff);
+            border-bottom: 1px solid var(--rose-soft);
+        }
+
+        .cursive-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--rose-dusty);
+            margin-bottom: -10px;
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            letter-spacing: normal;
+            color: var(--dark-text);
+            text-transform: none;
+            font-weight: 400;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: var(--champagne-gold);
+            margin: 20px auto;
+        }
+
+        .date-badge {
+            font-size: 1.25rem;
+            letter-spacing: 1.5px;
+            color: #7a6e65;
+            font-weight: 500;
+        }
+
+        .time-badge {
+            font-size: 1.25rem;
+            letter-spacing: 1.5px;
+            color: var(--rose-dusty);
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        /* Secciones de Información */
+        .section {
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 1px solid #f7f3f0;
+        }
+
+        .section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--dark-text);
+            margin-bottom: 15px;
+        }
+
+        .section p {
+            font-size: 1rem;
+            color: #6a5e55;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .icon-box {
+            font-size: 2rem;
+            color: var(--champagne-gold);
+            margin-bottom: 15px;
+        }
+
+        /* Galería de Fotos */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        .photo-gallery img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 14px;
+            border: 1px solid var(--champagne);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            display: block;
+        }
+
+        /* Cuenta Regresiva */
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .time-box {
+            background: var(--rose-soft);
+            padding: 15px 10px;
+            border-radius: 12px;
+            min-width: 70px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-text);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .time-box small {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #8c7e75;
+            letter-spacing: 1px;
+        }
+
+        /* Botones de Acción */
+        .btn-action {
+            display: inline-block;
+            background: transparent;
+            color: var(--dark-text);
+            border: 2px solid var(--champagne-gold);
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .btn-action:hover {
+            background: var(--champagne-gold);
+            color: var(--white);
+            box-shadow: 0 5px 15px rgba(197, 168, 128, 0.3);
+        }
+
+        /* Contenedor en dos columnas para Vestimenta y Regalos */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 40px 20px;
+            border-bottom: 1px solid #f7f3f0;
+            background: #fff;
+        }
+
+        .detail-card {
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .detail-card .icon-box {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .detail-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--dark-text);
+            margin-bottom: 10px;
+        }
+
+        .detail-card .sub-title {
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            color: var(--rose-dusty);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .detail-card p {
+            font-size: 0.9rem;
+            color: #6a5e55;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .bank-link {
+            font-size: 0.85rem;
+            color: var(--rose-dusty);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed var(--rose-dusty);
+            padding-bottom: 2px;
+            display: inline-block;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        .bank-link:hover {
+            color: var(--dark-text);
+            border-color: var(--dark-text);
+        }
+
+        @media (max-width: 600px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Formulario RSVP elegante */
+        .rsvp-form {
+            background: #fff;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 1px solid var(--rose-soft);
+            text-align: left;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7a6e65;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--champagne);
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            color: var(--dark-text);
+            background: #fdfbf7;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--champagne-gold);
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ebe5d;
+            transform: translateY(-2px);
+        }
+
+        /* Reproductor de música flotante */
+        .music-player-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--white);
+            border: 2px solid var(--champagne-gold);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            z-index: 1000;
+            color: var(--champagne-gold);
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+
+        .music-player-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Modal Lista de Regalos */
+        #bank-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+        .bank-content {
+            background: white;
+            padding: 35px 28px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            text-align: left;
+            position: relative;
+        }
+        .gift-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.92rem;
+            color: #c89684;
+            font-style: normal;
+            line-height: 1.65;
+        }
+        .gift-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 6px 0;
+        }
+        .gift-emoji {
+            font-style: normal;
+            margin-top: 1px;
+            flex-shrink: 0;
+        }
+        .close-modal {
+            position: absolute;
+            top: 10px; right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-text);
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #faf6f2;
+            font-size: 0.9rem;
+            color: #8c7e75;
+            border-top: 1px solid var(--rose-soft);
+        }
+
+        footer .toast-icon {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--champagne-gold);
+            margin-bottom: 10px;
+        }
+
+        footer span {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--rose-dusty);
+            display: block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pantalla de Bienvenida -->
+    <div id="welcome-overlay">
+        <div class="welcome-card">
+            <h2>Cumple de Flor</h2>
+            <button class="btn-open" id="open-btn">Abrir Invitación</button>
+        </div>
+    </div>
+
+    <!-- Audio de Fondo local -->
+    <audio id="bg-music" src="cancion.mp3" loop preload="auto">
+        Tu navegador no soporta elementos de audio.
+    </audio>
+
+    <!-- Botón Flotante de Música -->
+    <div class="music-player-float" id="music-toggle" title="Silenciar / Reproducir Música">
+        <i class="fa-solid fa-music" id="music-icon"></i>
+    </div>
+
+    <!-- Modal de Lista de Regalos -->
+    <div id="bank-modal">
+        <div class="bank-content">
+            <span class="close-modal" id="close-bank">&times;</span>
+            <ul class="gift-list">
+                <li>
+                    <span class="gift-emoji">⏰</span>
+                    <span>Puntualidad</span>
+                </li>
+                <li>
+                    <span class="gift-emoji">🪩</span>
+                    <span>Ganas de bailar</span>
+                </li>
+                <li>
+                    <span class="gift-emoji">😄</span>
+                    <span>Traé buena energía, los bostezos dejalos en tu casa.</span>
+                </li>
+                <li>
+                    <span class="gift-emoji">📱</span>
+                    <span>El celular usalo solo para sacar fotos a los buenos momentos y mandarmelas después.</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal de la Tarjeta -->
+    <div class="invitation-container">
+        
+        <!-- Cabecera -->
+        <header>
+            <div class="cursive-title">Te invito a</div>
+            <h1 class="main-title">Mis 30 + 1</h1>
+            <div class="divider"></div>
+            <div class="date-badge">26 de diciembre de 2026</div>
+            <div class="time-badge">Hora: 21:30 hs</div>
+        </header>
+
+        <!-- Galería de Fotos -->
+        <section class="section">
+            <div class="photo-gallery">
+                <img src="IMG_8699.JPG" alt="Foto 1">
+                <img src="IMG_8700.JPG" alt="Foto 2">
+                <img src="IMG_8698.JPG" alt="Foto 3">
+                <img src="IMG_8701.JPG" alt="Foto 4">
+            </div>
+        </section>
+
+        <!-- Cuenta Regresiva -->
+        <section class="section">
+            <div class="icon-box"><i class="fa-regular fa-clock"></i></div>
+            <h3>Falta muy poco...</h3>
+            <div class="countdown-grid">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>Días</small>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>Horas</small>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>Min</small>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>Seg</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lugar y Ubicación -->
+        <section class="section">
+            <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
+            <h3>¿Dónde?</h3>
+            <p>Te esperamos para festejar juntos en el<br><strong>Salón de La Bancaria</strong><br>Chivilcoy, Buenos Aires</p>
+            <a href="https://maps.google.com/?q=Salón+de+La+Bancaria+Chivilcoy" target="_blank" class="btn-action">
+                <i class="fa-solid fa-map-location-dot"></i> Ver Ubicación
+            </a>
+        </section>
+
+        <!-- Sección en Dos Columnas: Vestimenta y Regalos -->
+        <div class="details-grid">
+            <div class="detail-card">
+                <div class="icon-box"><i class="fa-solid fa-shirt"></i></div>
+                <h3>Código de Vestimenta</h3>
+                <span class="sub-title">Elegante Sport</span>
+                <p>Vení listo para disfrutar y celebrar con la mejor energía.</p>
+            </div>
+            <div class="detail-card">
+                <div class="icon-box"><i class="fa-solid fa-gift"></i></div>
+                <h3>Regalos</h3>
+                <span class="bank-link" id="open-bank">Ver lista de regalos</span>
+            </div>
+        </div>
+
+        <!-- Sugerencia de Canciones -->
+        <section class="section">
+            <div class="icon-box"><i class="fa-solid fa-music"></i></div>
+            <h3>¿Qué canción no puede faltar?</h3>
+            <p>Pedime tu canción y la sumo a la lista del DJ.</p>
+            <div class="rsvp-form">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="song-suggestion">Sugerir canción</label>
+                    <input type="text" id="song-suggestion" class="form-control">
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP / Confirmación de Asistencia -->
+        <section class="section" style="background: #fff9f7;">
+            <div class="icon-box"><i class="fa-brands fa-whatsapp"></i></div>
+            <h3 style="margin-top: 0;">¿Me acompañas?</h3>
+            <p>Por favor, confirmá tu asistencia antes del 15 de Diciembre.</p>
+            
+            <div class="rsvp-form">
+                <div class="form-group">
+                    <label for="guest-name">Nombre y Apellido</label>
+                    <input type="text" id="guest-name" class="form-control" placeholder="Ej. Florencia Iuillerat">
+                </div>
+                <div class="form-group">
+                    <label for="guest-attendance">¿Asistís?</label>
+                    <select id="guest-attendance" class="form-control">
+                        <option value="Si, confirmo!!">Si, confirmo!!</option>
+                        <option value="No voy a poder asistir">No voy a poder asistir</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="guest-diet">Restricciones alimentarias (opcional)</label>
+                    <input type="text" id="guest-diet" class="form-control" placeholder="no">
+                </div>
+                <button type="button" class="btn-whatsapp" id="send-whatsapp">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> Enviar Confirmación por WhatsApp
+                </button>
+            </div>
+        </section>
+
+        <!-- Pie -->
+        <footer>
+            <i class="fa-solid fa-champagne-glasses toast-icon"></i>
+            ¡Te espero para celebrar, brindar y disfrutar juntos!
+            <span>Flor</span>
+        </footer>
+
+    </div>
+
+    <script>
+        // Control de música y bienvenida
+        const overlay = document.getElementById('welcome-overlay');
+        const openBtn = document.getElementById('open-btn');
+        const bgMusic = document.getElementById('bg-music');
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+        let isPlaying = false;
+        let audioLoadFailed = false;
+
+        bgMusic.addEventListener('error', () => {
+            audioLoadFailed = true;
+            isPlaying = false;
+            musicIcon.className = "fa-solid fa-volume-xmark";
+            console.error("No se pudo cargar el audio:", bgMusic.currentSrc || bgMusic.getAttribute('src'));
+        });
+
+        function startMusic() {
+            if (audioLoadFailed) {
+                alert('No se encontró o no pudo cargarse el archivo de música: cancion.mp3');
+                return;
+            }
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicIcon.className = "fa-solid fa-music";
+            }).catch(e => {
+                isPlaying = false;
+                musicIcon.className = "fa-solid fa-volume-xmark";
+                console.log("Audio play error:", e);
+            });
+        }
+
+        openBtn.addEventListener('click', () => {
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 800);
+
+            startMusic();
+        });
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                isPlaying = false;
+                musicIcon.className = "fa-solid fa-volume-xmark";
+            } else {
+                startMusic();
+            }
+        });
+
+        // Modal lista de regalos
+        const modal = document.getElementById('bank-modal');
+        document.getElementById('open-bank').addEventListener('click', () => { modal.style.display = 'flex'; });
+        document.getElementById('close-bank').addEventListener('click', () => { modal.style.display = 'none'; });
+        window.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+
+        // Generador de WhatsApp RSVP + Canción sugerida en un solo mensaje
+        document.getElementById('send-whatsapp').addEventListener('click', () => {
+            const name = document.getElementById('guest-name').value.trim();
+            const attendance = document.getElementById('guest-attendance').value;
+            const diet = document.getElementById('guest-diet').value.trim();
+            const song = document.getElementById('song-suggestion').value.trim();
+
+            if (!name) {
+                alert('Por favor, ingresa tu nombre y apellido.');
+                document.getElementById('guest-name').focus();
+                return;
+            }
+
+            let message = `¡Hola Flor! Soy *${name}*. Te escribo para confirmarte mi respuesta para tu cumple (Mis 30+1):\n\n*Respuesta:* ${attendance}`;
+            if (diet) {
+                message += `\n*Restricciones alimentarias:* ${diet}`;
+            }
+            if (song) {
+                message += `\n*Canción sugerida para el DJ:* ${song}`;
+            }
+
+            const phone = "5492346307100"; 
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${phone}?text=${encodedMessage}`, '_blank');
+        });
+
+        // Cuenta regresiva al 26 de diciembre de 2026 a las 21:30 hs
+        const eventDate = new Date('December 26, 2026 21:30:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            if (distance < 0) {
+                document.getElementById('days').innerText = '0';
+                document.getElementById('hours').innerText = '0';
+                document.getElementById('minutes').innerText = '0';
+                document.getElementById('seconds').innerText = '0';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
